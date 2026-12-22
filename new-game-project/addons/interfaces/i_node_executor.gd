@@ -1,11 +1,13 @@
-extends Node
+# addons/igrolab_core/interfaces/i_node_executor.gd
+class_name INodeExecutor
+extends RefCounted
 
+## Выполняет логику конкретной ноды.
+## Возвращает true, если выполнение успешно, иначе false.
+func execute(node_data: Resource) -> bool:
+	push_error("INodeExecutor.execute() не переопределен!")
+	return false
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+## Вызывается при прерывании выполнения (например, остановка графа).
+func interrupt() -> void:
 	pass

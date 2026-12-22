@@ -1,11 +1,15 @@
-extends Node
+# addons/igrolab_core/graph/kid_node_data.gd
+class_name KidNodeData
+extends Resource
 
+@export var title: String = "Новая нода"
+@export var description: String = ""
+@export var icon: Texture2D
+@export var parameters: Dictionary = {}
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+## Уникальный ID ноды внутри графа (генерируется автоматически).
+var id: StringName = &""
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _init() -> void:
+	if id == &"":
+		id = StringName(str(randi()))

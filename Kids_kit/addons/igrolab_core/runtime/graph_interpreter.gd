@@ -2,9 +2,6 @@
 class_name GraphInterpreter
 extends RefCounted
 
-# ✅ ИСПРАВЛЕНО: убрано "implements IGraphRunner" (не поддерживается в GDScript)
-# Контракт IGraphRunner соблюдается наличием сигналов и методов ниже
-
 signal node_changed(current_node: KidNodeData)
 signal graph_completed()
 
@@ -43,18 +40,18 @@ func _execute_current_node() -> void:
 	if not _is_running or not _current_node:
 		return
 	
-	var executor := _registry.get_executor(_current_node.get_script().resource_name)
-	if not executor:
+	var executor: Variant = _registry.get_executor(_current_node.node_type)
+	
+	if not executor or not executor.has_method("execute"):
 		push_warning("GraphInterpreter: нет executor для типа '%s'" % _current_node.get_script().resource_name)
 		graph_completed.emit()
 		return
 	
-	var success := executor.execute(_current_node)
+	var success: bool = executor.execute(_current_node)
 	if not success:
 		stop()
 		return
 	
-	# Переход к следующей ноде (по первому выходному порту)
 	var next_ids := _current_graph.get_connected_nodes(_current_node.id, 0)
 	if next_ids.is_empty():
 		_is_running = false

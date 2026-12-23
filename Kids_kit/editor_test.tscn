@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cxs46ku3fracv"]
+
+[ext_resource type="Script" uid="uid://cqfte3ljd5ve7" path="res://addons/igrolab_core/ui/node_palette.gd" id="1_8q0xa"]
+[ext_resource type="Script" uid="uid://duirp0eq2ajrm" path="res://editor_test.gd" id="1_ff5kk"]
+[ext_resource type="Script" uid="uid://dvyl6sian6rgt" path="res://addons/igrolab_core/ui/kid_graph_edit.gd" id="2_ff5kk"]
+
+[node name="editor_test" type="Control" unique_id=1727690201]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ff5kk")
+
+[node name="HSplitContainer" type="HSplitContainer" parent="." unique_id=978483371]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="NodePalette" type="VBoxContainer" parent="HSplitContainer" unique_id=867196178]
+layout_mode = 2
+script = ExtResource("1_8q0xa")
+metadata/_custom_type_script = "uid://cqfte3ljd5ve7"
+
+[node name="KidGraphEdit" type="GraphEdit" parent="HSplitContainer" unique_id=1127891887]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_ff5kk")
+metadata/_custom_type_script = "uid://dvyl6sian6rgt"

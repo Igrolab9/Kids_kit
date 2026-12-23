@@ -1,5 +1,4 @@
 # addons/igrolab_core/runtime/core_event_bus.gd
-class_name CoreEventBus
 extends Node
 
 signal node_selected(node_data: KidNodeData)

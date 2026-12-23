@@ -6,8 +6,8 @@ extends Resource
 @export var description: String = ""
 @export var icon: Texture2D
 @export var parameters: Dictionary = {}
+@export var node_type: StringName = &"KidNodeData"  # ← ЯВНЫЙ ТИП НОДЫ
 
-## Уникальный ID ноды внутри графа (генерируется автоматически).
 var id: StringName = &""
 
 func _init() -> void:

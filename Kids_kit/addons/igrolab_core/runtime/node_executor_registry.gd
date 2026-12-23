@@ -1,17 +1,19 @@
 # addons/igrolab_core/runtime/node_executor_registry.gd
 class_name NodeExecutorRegistry
-extends RefCounted
+extends Node  # ← Меняем на Node для автолоада
 
-var _executors: Dictionary = {}  # { "NodeType": INodeExecutor }
+var _executors: Dictionary = {}
 
-## Регистрирует исполнитель для конкретного типа ноды.
-func register(node_type: StringName, executor: INodeExecutor) -> void:
+func register(node_type: StringName, executor) -> void:
 	_executors[node_type] = executor
 
-## Получает исполнитель по типу ноды. Возвращает null, если не зарегистрирован.
-func get_executor(node_type: StringName) -> INodeExecutor:
+func get_executor(node_type: StringName):
 	return _executors.get(node_type)
 
-## Проверяет, зарегистрирован ли исполнитель для данного типа.
 func has_executor(node_type: StringName) -> bool:
 	return _executors.has(node_type)
+
+# Статический доступ для удобства
+static var instance: NodeExecutorRegistry:
+	get:
+		return Engine.get_singleton(&"NodeExecutorRegistry") if Engine.has_singleton(&"NodeExecutorRegistry") else null

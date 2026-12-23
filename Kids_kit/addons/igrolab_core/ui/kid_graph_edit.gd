@@ -15,31 +15,40 @@ func _ready() -> void:
 	zoom_min = 0.5
 	zoom_max = 2.0
 
+## Полная инициализация графа (использовать только при загрузке сцены/файла)
 func setup(graph_data: KidGraphData) -> void:
 	_graph_data = graph_data
 	
-	# Сохраняем позиции существующих нод
+	# Сохраняем позиции существующих нод (если они были)
 	var saved_positions = {}
 	for node_id in _node_views.keys():
 		if _node_views.has(node_id) and is_instance_valid(_node_views[node_id]):
 			saved_positions[node_id] = _node_views[node_id].position_offset
 	
-	# Удаляем старые ноды
+	# Очищаем всё
 	for child in get_children():
 		if child is KidNodeView:
 			child.queue_free()
 	_node_views.clear()
 	clear_connections()
 	
-	# Создаём ноды с сохранёнными позициями
+	# Создаём ноды из данных
 	for node_data in _graph_data.nodes:
 		if saved_positions.has(node_data.id):
 			node_data.set_meta("position", saved_positions[node_data.id])
 		_create_node_view(node_data)
 	
-	# Восстанавливаем связи ПОСЛЕ создания всех нод
-	# Используем call_deferred, чтобы убедиться, что ноды добавлены в сцену
+	# Восстанавливаем связи
 	call_deferred("_restore_connections")
+
+## ДОБАВЛЕННЫЙ МЕТОД: Добавление одной ноды без сброса графа
+func add_single_node(node_data: KidNodeData) -> void:
+	if not _graph_data:
+		push_error("GraphData not initialized! Call setup() first.")
+		return
+		
+	# Просто создаем визуальное представление и добавляем в словарь
+	_create_node_view(node_data)
 
 func _restore_connections() -> void:
 	if not _graph_data:
@@ -52,7 +61,6 @@ func _restore_connections() -> void:
 		var to_port = conn.get("to_port", 0)
 		
 		if from_str != "" and to_str != "":
-			# Проверяем, существуют ли ноды в сцене
 			if has_node(str(from_str)) and has_node(str(to_str)):
 				connect_node(from_str, from_port, to_str, to_port)
 

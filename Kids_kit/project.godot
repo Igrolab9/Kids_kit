@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 CoreEventBus="*uid://xqwmbtr7otck"
+NodeExecutorRegistry="*uid://csid1g00fg1ag"
 
 [display]
 
@@ -25,7 +26,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/igrolab_core/plugin.cfg")
+enabled=PackedStringArray("res://addons/igrolab_core/plugin.cfg", "res://addons/kids_clicker/plugin.cfg")
 
 [physics]
 

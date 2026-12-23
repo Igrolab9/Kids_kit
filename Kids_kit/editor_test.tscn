@@ -26,3 +26,11 @@ layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("2_ff5kk")
 metadata/_custom_type_script = "uid://dvyl6sian6rgt"
+
+[node name="PlayButton" type="Button" parent="." unique_id=1610002422]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 288.0
+offset_right = 76.0
+offset_bottom = 296.0
+text = "Play Clicker"
